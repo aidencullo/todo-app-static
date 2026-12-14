@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <p class="eyebrow">persistent list</p>
+      <h1>Todo</h1>
+      <p class="sub">Saved locally in your browser. Nothing disappears on refresh.</p>
+    </header>
+
+    <form id="todo-form" class="composer" autocomplete="off">
+      <label class="sr-only" for="todo-input">New task</label>
+      <input id="todo-input" class="input" type="text" placeholder="What needs to be done?" maxlength="200" />
+      <button class="btn btn-primary" type="submit">Add</button>
+    </form>
+
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button class="filter active" data-filter="all" type="button">All</button>
+        <button class="filter" data-filter="active" type="button">Active</button>
+        <button class="filter" data-filter="done" type="button">Done</button>
+      </div>
+      <div class="meta">
+        <span id="count">0 items</span>
+        <button id="clear-done" class="btn btn-ghost" type="button">Clear done</button>
+      </div>
+    </div>
+
+    <ul id="todo-list" class="list" aria-live="polite"></ul>
+
+    <footer class="footer">
+      <span id="storage-status" class="status">Saved</span>
+      <span class="hint">Double-click a task to edit</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
