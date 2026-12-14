@@ -12,6 +12,7 @@
 
   let todos = load();
   let filter = "all";
+  let draggedId = null;
 
   function uid() {
     if (typeof crypto !== "undefined" && crypto.randomUUID) {
@@ -110,6 +111,9 @@
       const li = document.createElement("li");
       li.className = "item" + (todo.done ? " done" : "");
       li.dataset.id = todo.id;
+      li.draggable = true;
+      li.addEventListener("dragstart", handleDragStart);
+      li.addEventListener("dragend", handleDragEnd);
 
       const checkbox = document.createElement("input");
       checkbox.type = "checkbox";
@@ -184,6 +188,79 @@
     render();
   }
 
+  function handleDragStart(e) {
+    if (e.target.closest("input, button")) {
+      e.preventDefault();
+      return;
+    }
+    draggedId = this.dataset.id;
+    this.classList.add("dragging");
+    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.setData("text/plain", draggedId);
+  }
+
+  function clearDragHints() {
+    for (const el of list.querySelectorAll(".drag-over-before, .drag-over-after")) {
+      el.classList.remove("drag-over-before", "drag-over-after");
+    }
+  }
+
+  function handleDragOver(e) {
+    if (!draggedId) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "move";
+
+    clearDragHints();
+    const target = e.target.closest(".item");
+    if (!target || target.dataset.id === draggedId) return;
+
+    const rect = target.getBoundingClientRect();
+    target.classList.add(
+      e.clientY < rect.top + rect.height / 2 ? "drag-over-before" : "drag-over-after"
+    );
+  }
+
+  function moveTodo(id, targetId, after) {
+    const from = todos.findIndex((t) => t.id === id);
+    if (from === -1) return;
+
+    const [item] = todos.splice(from, 1);
+    let to = todos.findIndex((t) => t.id === targetId);
+    if (to === -1) {
+      todos.splice(from, 0, item);
+      return;
+    }
+    if (after) to += 1;
+    todos.splice(to, 0, item);
+    save();
+  }
+
+  function handleDrop(e) {
+    if (!draggedId) return;
+    e.preventDefault();
+
+    const target = e.target.closest(".item");
+    if (target && target.dataset.id !== draggedId) {
+      const rect = target.getBoundingClientRect();
+      moveTodo(draggedId, target.dataset.id, e.clientY >= rect.top + rect.height / 2);
+    } else if (e.target.closest(".list")) {
+      const visibleIds = filteredTodos()
+        .map((t) => t.id)
+        .filter((id) => id !== draggedId);
+      if (visibleIds.length) moveTodo(draggedId, visibleIds[visibleIds.length - 1], true);
+    }
+
+    draggedId = null;
+    clearDragHints();
+    render();
+  }
+
+  function handleDragEnd() {
+    draggedId = null;
+    this.classList.remove("dragging");
+    clearDragHints();
+  }
+
   function startEdit(li, todo) {
     if (li.querySelector(".edit-input")) return;
 
@@ -248,6 +325,9 @@
 
   clearDoneBtn.addEventListener("click", clearDone);
   deleteAllBtn.addEventListener("click", deleteAll);
+
+  list.addEventListener("dragover", handleDragOver);
+  list.addEventListener("drop", handleDrop);
 
   for (const btn of filterButtons) {
     btn.addEventListener("click", () => setFilter(btn.dataset.filter));

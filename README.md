@@ -21,6 +21,7 @@ wrangler pages deploy dist --project-name todo-app
 ## Features
 
 - Add, complete, edit (double-click), delete tasks
+- Drag and drop to reorder
 - Filter: all / active / done
 - Clear completed
 - Delete all
