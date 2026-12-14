@@ -135,11 +135,13 @@ h1 {
 }
 
 .btn-danger {
-  color: var(--danger);
+  background: var(--danger);
+  color: #fff;
+  border-color: var(--danger);
 }
 
 .btn-danger:hover {
-  background: #faf3f2;
+  background: #822f25;
 }
 
 .toolbar {
