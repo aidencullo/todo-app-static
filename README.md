@@ -6,6 +6,18 @@ Simple todo list app. Data persists in the browser via `localStorage`.
 
 Open `index.html` in a browser.
 
+## Deploy
+
+Hosted on Cloudflare Pages at https://todo-app-4cn.pages.dev/
+
+Redeploy with:
+
+```bash
+mkdir -p dist
+cp index.html style.css app.js dist/
+wrangler pages deploy dist --project-name todo-app
+```
+
 ## Features
 
 - Add, complete, edit (double-click), delete tasks
