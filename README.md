@@ -1,4 +1,4 @@
-# Daily List
+# Todo Lists
 
 Simple todo list app. Data persists in the browser via `localStorage`.
 
@@ -14,7 +14,7 @@ Redeploy with:
 
 ```bash
 mkdir -p dist
-cp index.html style.css app.js dist/
+cp index.html style.css app.js favicon.svg dist/
 wrangler pages deploy dist --project-name todo-app
 ```
 
