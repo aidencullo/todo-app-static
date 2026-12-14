@@ -8,6 +8,11 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div id="loading" class="loading" role="status" aria-live="polite">
+    <span class="spinner" aria-hidden="true"></span>
+    <span>Daily List</span>
+  </div>
+
   <main class="app">
     <header class="header">
       <p class="eyebrow">daily list</p>
@@ -39,7 +44,7 @@
       </div>
     </div>
 
-    <ul id="todo-list" class="list" aria-live="polite"></ul>
+    <ul id="todo-list" class="list" aria-live="polite" hidden></ul>
 
     <footer class="footer">
       <span id="storage-status" class="status">Saved</span>

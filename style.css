@@ -29,6 +29,45 @@ body {
   line-height: 1.4;
 }
 
+[hidden] {
+  display: none !important;
+}
+
+.loading {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--muted);
+  transition: opacity 0.15s ease;
+}
+
+.loading.done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .app {
   max-width: 720px;
   margin: 48px auto;

@@ -5,6 +5,7 @@
   const form = document.getElementById("todo-form");
   const input = document.getElementById("todo-input");
   const list = document.getElementById("todo-list");
+  const loadingEl = document.getElementById("loading");
   const listTabs = document.getElementById("list-tabs");
   const newListBtn = document.getElementById("new-list");
   const countEl = document.getElementById("count");
@@ -92,6 +93,14 @@
   function setStatus(message, isError) {
     statusEl.textContent = message;
     statusEl.classList.toggle("error", isError);
+  }
+
+  function hideLoading() {
+    if (!loadingEl || loadingEl.classList.contains("done")) return;
+    loadingEl.classList.add("done");
+    window.setTimeout(() => {
+      loadingEl.hidden = true;
+    }, 160);
   }
 
   function activeList() {
@@ -233,6 +242,7 @@
   }
 
   function render() {
+    list.hidden = false;
     renderListTabs();
 
     const items = filteredTodos();
@@ -508,4 +518,5 @@
   });
 
   render();
+  hideLoading();
 })();
