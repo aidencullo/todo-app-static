@@ -15,6 +15,11 @@
       <p class="sub">Saved locally in your browser. Nothing disappears on refresh.</p>
     </header>
 
+    <div class="list-bar">
+      <div id="list-tabs" class="list-tabs" role="tablist" aria-label="Lists"></div>
+      <button id="new-list" class="btn btn-ghost" type="button">+ New list</button>
+    </div>
+
     <form id="todo-form" class="composer" autocomplete="off">
       <label class="sr-only" for="todo-input">New task</label>
       <input id="todo-input" class="input" type="text" placeholder="What needs to be done?" maxlength="200" />
@@ -38,7 +43,7 @@
 
     <footer class="footer">
       <span id="storage-status" class="status">Saved</span>
-      <span class="hint">Drag to reorder &middot; Double-click to edit</span>
+      <span class="hint">Drag handle to reorder &middot; Double-click to rename/edit</span>
     </footer>
   </main>
 

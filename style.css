@@ -67,6 +67,78 @@ h1 {
   font-size: 15px;
 }
 
+.list-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.list-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.list-tab {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #faf8f4;
+  overflow: hidden;
+}
+
+.list-tab.active {
+  border-color: #cfe0d6;
+  background: var(--accent-soft);
+}
+
+.list-tab-name {
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 13px;
+  font-family: var(--mono);
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.list-tab.active .list-tab-name {
+  color: var(--accent);
+}
+
+.list-tab-delete {
+  padding: 8px 8px 8px 2px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
+  color: #a7a199;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.list-tab-delete:hover {
+  color: var(--danger);
+}
+
+.list-edit-input {
+  width: 110px;
+  margin: 4px;
+  padding: 4px 6px;
+  font: inherit;
+  font-size: 13px;
+  font-family: var(--mono);
+  color: var(--ink);
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  outline: none;
+}
+
 .composer {
   display: flex;
   gap: 10px;
@@ -205,7 +277,6 @@ h1 {
   gap: 14px;
   padding: 14px 4px;
   border-bottom: 1px solid #ebe7df;
-  cursor: grab;
 }
 
 .item:last-child {
@@ -214,7 +285,35 @@ h1 {
 
 .item.dragging {
   opacity: 0.4;
+}
+
+.drag-handle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  width: 16px;
+  height: 28px;
+  flex: 0 0 auto;
+  padding: 4px 2px;
+  border-radius: 4px;
+  cursor: grab;
+}
+
+.drag-handle:active {
   cursor: grabbing;
+}
+
+.drag-handle span {
+  display: block;
+  width: 12px;
+  height: 2px;
+  background: #b8b1a8;
+  border-radius: 1px;
+}
+
+.drag-handle:hover span {
+  background: var(--accent);
 }
 
 .item.drag-over-before {
@@ -240,7 +339,7 @@ h1 {
   padding: 4px 0;
   font-size: 16px;
   word-wrap: break-word;
-  cursor: grab;
+  cursor: default;
 }
 
 .item.done .label {
