@@ -1,4 +1,4 @@
-# Todo
+# Daily List
 
 Simple todo list app. Data persists in the browser via `localStorage`.
 
