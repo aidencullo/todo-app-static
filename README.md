@@ -23,5 +23,6 @@ wrangler pages deploy dist --project-name todo-app
 - Add, complete, edit (double-click), delete tasks
 - Filter: all / active / done
 - Clear completed
+- Delete all
 - Persists across refresh
 - Syncs across open tabs

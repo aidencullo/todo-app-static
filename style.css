@@ -134,6 +134,14 @@ h1 {
   background: #faf3f2;
 }
 
+.btn-danger {
+  color: var(--danger);
+}
+
+.btn-danger:hover {
+  background: #faf3f2;
+}
+
 .toolbar {
   display: flex;
   align-items: center;

@@ -6,6 +6,7 @@
   const list = document.getElementById("todo-list");
   const countEl = document.getElementById("count");
   const clearDoneBtn = document.getElementById("clear-done");
+  const deleteAllBtn = document.getElementById("delete-all");
   const statusEl = document.getElementById("storage-status");
   const filterButtons = Array.from(document.querySelectorAll(".filter[data-filter]"));
 
@@ -73,6 +74,7 @@
     countEl.textContent = remaining + " active / " + total + " " + label;
     clearDoneBtn.disabled = todos.every((t) => !t.done);
     clearDoneBtn.style.visibility = todos.some((t) => t.done) ? "visible" : "hidden";
+    deleteAllBtn.style.visibility = todos.length ? "visible" : "hidden";
   }
 
   function render() {
@@ -175,6 +177,13 @@
     render();
   }
 
+  function deleteAll() {
+    if (todos.length === 0) return;
+    todos = [];
+    save();
+    render();
+  }
+
   function startEdit(li, todo) {
     if (li.querySelector(".edit-input")) return;
 
@@ -238,6 +247,7 @@
   });
 
   clearDoneBtn.addEventListener("click", clearDone);
+  deleteAllBtn.addEventListener("click", deleteAll);
 
   for (const btn of filterButtons) {
     btn.addEventListener("click", () => setFilter(btn.dataset.filter));
