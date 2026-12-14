@@ -331,9 +331,9 @@
   }
 
   function toggleTodo(id) {
-    const todo = todos.find((t) => t.id === id);
-    if (!todo) return;
-    todo.done = !todo.done;
+    const index = todos.findIndex((t) => t.id === id);
+    if (index === -1) return;
+    todos.splice(index, 1);
     save();
     render();
   }
